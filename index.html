@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KAOLIN, entraînement au tir et duel</title>
+<meta name="description" content="Un jeu de tir de fan dans le navigateur : entraîne-toi sur des cibles, puis défie un ami avec un code.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c3fae'/%3E%3Cpath d='M16 6l10 10-10 10L6 16z' fill='%23f3f4ef'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<canvas id="view" aria-label="Vue du jeu"></canvas>
+
+<div id="hud" hidden>
+  <div id="cross"><i></i><i></i><i></i><i></i><b></b><svg></svg></div>
+  <div id="hit"></div>
+  <div id="pops" aria-hidden="true"></div>
+  <p id="score"></p>
+  <dl id="stats"></dl>
+  <div id="life"><strong id="hp"></strong><span id="armor"></span></div>
+  <div id="ammo"><span id="gun"></span><strong id="mag"></strong></div>
+  <p id="big" role="status"></p>
+</div>
+
+<main id="menu">
+  <header><h1>KAOLIN</h1><p id="tagline">Vise juste, casse tout.</p></header>
+  <nav aria-label="Menu">
+    <button data-tab="solo">Entraînement</button><button data-tab="duel">Duel</button><button data-tab="guns">Armes</button><button data-tab="opts">Réglages</button>
+  </nav>
+
+  <section id="tab-solo">
+    <div class="picks" id="solo-zone" role="group" aria-label="Mode d’entraînement"></div>
+    <div id="solo-range"></div>
+    <div id="solo-cars"></div>
+    <div id="solo-opts"></div>
+    <button class="go" id="play">Commencer</button>
+    <button id="restart" hidden>Recommencer à zéro</button>
+  </section>
+
+  <section id="tab-duel" hidden>
+    <div id="duel-home">
+      <p>Un contre un, le premier à 10 points gagne. Les réglages d’armes de la personne qui crée la partie valent pour les deux.</p>
+      <div id="duel-opts"></div>
+      <button class="go" id="create">Créer une partie</button>
+      <form id="join">
+        <label for="code">Code de ton ami</label>
+        <div class="row"><input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" required><button>Rejoindre</button></div>
+      </form>
+    </div>
+    <div id="duel-room" hidden>
+      <output id="room-code"></output>
+      <button id="copy" hidden>Copier le lien d’invitation</button>
+      <button class="go" id="ready" hidden>Je suis prêt</button>
+      <button id="leave">Quitter la partie</button>
+    </div>
+    <p id="duel-msg" role="status"></p>
+  </section>
+
+  <section id="tab-guns" hidden>
+    <div id="gun-slot" class="picks"></div>
+    <div id="gun-list" class="picks"></div>
+    <h2 id="gun-title"></h2>
+    <div id="gun-mk" class="picks"></div>
+    <div id="gun-opts"></div>
+    <button id="gun-reset">Remettre les valeurs d’origine</button>
+  </section>
+
+  <section id="tab-opts" hidden>
+    <div id="opts"></div>
+    <h2>Viseur</h2>
+    <form id="cross-form">
+      <label for="cross-code">Code de viseur Rob Run</label>
+      <div class="row"><input id="cross-code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="TPC1-…" aria-describedby="cross-msg" required><button>Appliquer</button></div>
+      <p id="cross-msg" class="note" role="status"></p>
+    </form>
+    <div id="cross-view" hidden><svg role="img" aria-label="Aperçu du viseur"></svg></div>
+    <button id="cross-reset" type="button" hidden>Revenir au viseur KAOLIN</button>
+    <h2>Hitmarker</h2>
+    <div id="hit-opts"></div>
+    <h2>Touches</h2>
+    <div id="keys"></div>
+    <p class="note">Clic gauche pour tirer, clic droit pour viser. Pendant la visée, la touche « Viser dans le viseur » passe en vue de l’arme, sauf avec un pistolet. Échap pour ouvrir le menu.</p>
+  </section>
+
+  <p id="lock-msg" role="status"></p>
+  <footer class="note">Jeu de fan, sans lien avec Kefir ni avec Rob Run. Valeurs des armes : <a href="https://github.com/Gaetarra/robrun-stats" target="_blank" rel="noopener">robrun-stats</a>, licence MIT.</footer>
+</main>
+<p id="touch">KAOLIN se joue au clavier et à la souris, sur ordinateur.</p>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
